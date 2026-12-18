@@ -1,15 +1,8 @@
-// Bubble Jack — make.fun "best card game" entry hand-in program.
-// Node 22+, standard library only. The game itself is the static site under
-// game/ (game/index.html, fully offline, no build step): a fizzy blackjack
-// variant where one carbonated card per shoe pops a bonus for the player.
-// This program copies game/ and screenshots/ beside this file into the
-// output directory (/output in the grader, MAKEFUN_OUTPUT_DIR locally) and
-// writes dossier.json there with the kit's vendored buildDossier, under the
-// same caps the scorer enforces, so a local run refuses exactly what the
-// gate would refuse.
-//
-// Local check:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-
+// Bubble Jack v2 — Neon Bubble Casino edition.
+// Hand-in program for make.fun best-card-game: copies game/ and
+// screenshots/ into the output dir and writes dossier.json via the
+// vendored kit builder under the scorer's caps.
+// Local check: MAKEFUN_OUTPUT_DIR=out node main.ts
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,9 +28,9 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('Bubble Jack: game/, screenshots/ and dossier.json written to ' + out);
+  console.log('Bubble Jack v2: dossier written to ' + out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
-  console.error('Bubble Jack: no dossier.json written: ' + err.message);
+  console.error('Bubble Jack v2: no dossier: ' + err.message);
   process.exitCode = 1;
 }
